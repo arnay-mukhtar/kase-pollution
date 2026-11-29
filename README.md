@@ -143,10 +143,7 @@ with different calibration properties. Only the Embassy monitor spans the full
 period. This trades spatial coverage for measurement quality; spatial
 heterogeneity in exposure is unobserved.
 
-**Inference.** HAC (kernel) standard errors, validated by randomisation
-inference — all 1,041 circular shifts are enumerated exactly. The resulting null distribution has a
-standard deviation of 0.0775 against a reported HAC standard error of 0.0832 — a ratio of
-0.93 — so inference is accurate and marginally conservative.
+**Inference.** HAC (kernel) standard errors, checked against a placebo distribution built from all 1,041 circular shifts of the return series, enumerated in full. The placebo distribution has a standard deviation of 0.0775 against a reported HAC standard error of 0.0832, a ratio of 0.93, which suggests the reported standard errors are, if anything, marginally conservative.
 
 ---
 
