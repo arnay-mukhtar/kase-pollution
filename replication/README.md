@@ -5,7 +5,13 @@
 Arnay Mukhtar (Independent Researcher, Almaty, Kazakhstan)
 Paper: https://ssrn.com/abstract=7310078
 
-**Version 2.** Corrects the description of the HAC bandwidth used for the
+**Version 3** (December 2026) adds the code for two new sections of the revised
+manuscript: the sensitivity of the results to violations of the exclusion
+restriction (Section 5.8, Figure 6), in `sensitivity/`, and the
+constituent-level evidence (Section 5.9, Table 9), in `constituents/`, together
+with the dated analysis plan for the latter. No existing file changed.
+
+**Version 2** corrected the description of the HAC bandwidth used for the
 instrumental variables standard errors, which version 1 stated incorrectly
 as five lags. See "Inference" below. No data file changed between versions.
 
@@ -19,7 +25,9 @@ as five lags. See "Inference" below. No data file changed between versions.
 | `almaty_weather_daily_cds.csv` | Daily meteorological inputs, 2,192 calendar days. Boundary layer height from the Copernicus Climate Data Store; remaining variables from Open-Meteo. |
 | `almaty_pm25_hourly.csv` | Hourly PM2.5 from the United States Embassy monitor, as retrieved from OpenAQ. |
 | `almaty_pm25_daily_window.csv` | Daily PM2.5 aggregated over the 07:00–17:59 local exposure window, with hourly observation counts. |
-| `build_and_estimate.ipynb` | Builds the panel and produces every result in the paper. |
+| `build_and_estimate.ipynb` | Builds the panel and produces the results of Sections 3 to 5.7. |
+| `sensitivity/` | Exclusion-restriction sensitivity (Section 5.8, Figure 6). See its README. |
+| `constituents/` | Constituent-level evidence (Section 5.9, Table 9), with the dated analysis plan. See its README. |
 | `README.md` | This file. |
 
 **`panel_cds.csv` is the file to use.** Earlier versions of this work used a
@@ -143,7 +151,7 @@ series within one column.
 | Copernicus Climate Data Store, ERA5 (boundary layer height) | Copernicus licence, redistribution permitted with attribution | Derived daily series only |
 | Open-Meteo (other meteorology) | Open data, ERA5-derived | Derived daily series only |
 | KASE Index levels | Kazakhstan Stock Exchange | Derived log returns only |
-| Brent futures, Global X Uranium ETF (URA), index cross-validation series | Investing.com | **Not included** — see below |
+| Brent futures, Global X Uranium ETF (URA), index cross-validation series, KASE constituent prices and volumes, London GDR prices, USD/KZT | Investing.com | **Not included** — see below |
 
 The CC BY 4.0 licence on this deposit applies to the code and to the derived
 panel constructed by the author. Upstream inputs retain their original
@@ -158,10 +166,11 @@ larger spans. Extract at the nearest grid point, 43.25°N 77.00°E.
 
 **Series obtained from Investing.com** are not deposited because that
 source's terms do not permit redistribution. They are used only in the
-Section 4.5 channel tests and the Section 3.3 cross-validation, and are not
-required to reproduce any table or figure. To obtain them, download the
+Section 4.5 channel tests, the Section 3.3 cross-validation and the Section
+5.9 constituent-level evidence. To obtain the first two, download the
 daily historical series for Brent Crude futures, the Global X Uranium ETF
-and the KASE Index for 2020–2025.
+and the KASE Index for 2020–2025. The constituent series are listed, with
+the file names the code expects, in `constituents/README.md`.
 
 **Local time.** Almaty observed UTC+6 until 1 March 2024 and UTC+5
 thereafter. The build code applies the break explicitly. That local day has
